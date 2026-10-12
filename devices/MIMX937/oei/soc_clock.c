@@ -70,6 +70,7 @@ struct fracpll_rate_table fracpll_tbl[] = {
 	{ .vco = 3200000000ULL, .rate = 400000000ULL },
 	{ .vco = 4320000000ULL, .rate = 360000000ULL },
 	{ .vco = 4200000000ULL, .rate = 350000000ULL },
+	{ .vco = 4000500000ULL, .rate = 333375000ULL },
 	{ .vco = 3900000000ULL, .rate = 325000000ULL },
 	{ .vco = 4800000000ULL, .rate = 300000000ULL },
 	{ .vco = 3199500000ULL, .rate = 266625000ULL },
