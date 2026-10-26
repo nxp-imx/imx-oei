@@ -119,6 +119,7 @@ void Ddr_Phy_Init_Set_Dfi_Clk(unsigned int drate, bool ssc)
     case 4000: /* pll @ 500000000 */
     case 3733: /* pll @ 466625000 */
     case 3200: /* pll @ 400000000 */
+    case 3000: /* pll @ 375000000 */
     case 2880: /* pll @ 360000000 */
     case 2800: /* pll @ 350000000 */
     case 2667: /* pll @ 333375000 */
