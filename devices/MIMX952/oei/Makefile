@@ -27,6 +27,7 @@ INCLUDE += \
 	-I$(DRIVER_DIR)/edma  \
 	-I$(DRIVER_DIR)/lpuart  \
 	-I$(DRIVER_DIR)/sysctr  \
+	-I$(DRIVER_DIR)/wdog32  \
 	-I$(COMPONENTS_DIR)/crc
 
 VPATH += \
@@ -40,6 +41,7 @@ VPATH += \
     $(DRIVER_DIR)/edma  \
     $(DRIVER_DIR)/lpuart  \
     $(DRIVER_DIR)/sysctr  \
+    $(DRIVER_DIR)/wdog32  \
     $(COMPONENTS_DIR)/crc
 
 SDK_OBJS = \
@@ -47,7 +49,8 @@ SDK_OBJS = \
     $(OUT)/fsl_ccm.o  \
     $(OUT)/fsl_clock.o  \
     $(OUT)/fsl_fract_pll.o  \
-    $(OUT)/fsl_sysctr.o
+    $(OUT)/fsl_sysctr.o \
+    $(OUT)/fsl_wdog32.o
 
 ifeq ($(DEBUG),1)
 OBJS  +=  \
@@ -59,7 +62,8 @@ endif
 OBJS  +=  \
     $(OUT)/soc_clock.o  \
     $(OUT)/soc_edma.o  \
-    $(OUT)/soc_time_cm33.o
+    $(OUT)/soc_time_cm33.o \
+    $(OUT)/soc_wdog.o
 
 ifeq ($(OEI),ddr)
 INCLUDE += \
