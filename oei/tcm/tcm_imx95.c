@@ -5,6 +5,7 @@
 #include "stdbool.h"
 #include "edma.h"
 #include "soc_edma.h"
+#include "soc_wdog.h"
 
 /**
  * struct mem_tbl - defined a memory block with start and end address
@@ -101,7 +102,7 @@ static int Tcm_Init_By_Dma(void)
 
         while (!edma_ops.check_transfer(EDMA2_BASE_ADDR, EDMA_CH0))
         {
-            ;
+            SOC_WdogRefresh();
         }
     }
 

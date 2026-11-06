@@ -10,6 +10,7 @@
 #include "edma.h"
 #include "oei.h"
 #include "soc_edma.h"
+#include "soc_wdog.h"
 
 extern char s_code_end[];
 
@@ -75,7 +76,7 @@ static void Wait_Edma_Transfer_Channel(uint32_t dma_addr, uint8_t ch)
 {
     while (!edma_ops.check_transfer(dma_addr, ch))
     {
-        ;
+        SOC_WdogRefresh();
     }
 }
 

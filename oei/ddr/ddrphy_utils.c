@@ -9,6 +9,7 @@
 #include "oei.h"
 #include "clock.h"
 #include "ddr.h"
+#include "soc_wdog.h"
 
 static inline void Poll_Pmu_Message_Ready(void)
 {
@@ -16,6 +17,8 @@ static inline void Poll_Pmu_Message_Ready(void)
 
     do
     {
+        SOC_WdogRefresh();
+
         reg = Dwc_Ddrphy_Apb_Rd(0xd0004);
     } while (reg & 0x1);
 }
@@ -28,6 +31,8 @@ static inline void Ack_Pmu_Message_Receive(void)
 
     do
     {
+        SOC_WdogRefresh();
+
         reg = Dwc_Ddrphy_Apb_Rd(0xd0004);
     } while (!(reg & 0x1));
 
