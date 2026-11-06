@@ -98,7 +98,11 @@ static int Tcm_Init_By_Dma(void)
         {
             goto exit;
         }
-        edma_ops.wait_transfer(EDMA2_BASE_ADDR, EDMA_CH0);
+
+        while (!edma_ops.check_transfer(EDMA2_BASE_ADDR, EDMA_CH0))
+        {
+            ;
+        }
     }
 
 exit:

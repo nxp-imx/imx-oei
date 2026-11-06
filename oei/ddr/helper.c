@@ -68,13 +68,27 @@ static struct ddr_fw_header *Ddr_Get_Fw_Hdr(enum ddrfw_type fw_type)
 /**
  * Wrapper function for waiting edma transfers
  *
+ * @dma_addr: DMA address base
+ * @ch: DMA channel number
+ */
+static void Wait_Edma_Transfer_Channel(uint32_t dma_addr, uint8_t ch)
+{
+    while (!edma_ops.check_transfer(dma_addr, ch))
+    {
+        ;
+    }
+}
+
+/**
+ * Wrapper function for waiting edma transfers
+ *
  * @type: memory type IMEM/DMEM
  */
 static void Wait_Edma_Transfer(enum mem_type type)
 {
     uint8_t edma_ch = (type == DMEM) ? EDMA_CH1 : EDMA_CH0;
 
-    edma_ops.wait_transfer(EDMA2_BASE_ADDR, edma_ch);
+    Wait_Edma_Transfer_Channel(EDMA2_BASE_ADDR, edma_ch);
 }
 
 /**
@@ -182,7 +196,7 @@ static void Edma_Ddr_Load_DMEM(uint16_t *msg_blk, ddrphy_qb_state *qb_state)
     edma_ops.start_transfer(EDMA2_BASE_ADDR, EDMA_CH1);
     edma_ops.check_edma(EDMA2_BASE_ADDR, EDMA_CH1);
 
-    edma_ops.wait_transfer(EDMA2_BASE_ADDR, EDMA_CH1);
+    Wait_Edma_Transfer_Channel(EDMA2_BASE_ADDR, EDMA_CH1);
     pr_to32 += DDRPHY_QB_MSB_SIZE;
 
     /* save CSRs to address starting */
@@ -193,7 +207,7 @@ static void Edma_Ddr_Load_DMEM(uint16_t *msg_blk, ddrphy_qb_state *qb_state)
 
     edma_ops.start_transfer(EDMA2_BASE_ADDR, EDMA_CH1);
     edma_ops.check_edma(EDMA2_BASE_ADDR, EDMA_CH1);
-    edma_ops.wait_transfer(EDMA2_BASE_ADDR, EDMA_CH1);
+    Wait_Edma_Transfer_Channel(EDMA2_BASE_ADDR, EDMA_CH1);
     pr_to32 += DDRPHY_QB_CSR_ARRAY_SIZE;
 
     /* transfer the remaining DMEM memory blocks */
@@ -228,7 +242,7 @@ static void Edma_Acsm_Sram_Restore(ddrphy_qb_state *qb_state)
     }
     edma_ops.start_transfer(EDMA2_BASE_ADDR, EDMA_CH0);
     edma_ops.check_edma(EDMA2_BASE_ADDR, EDMA_CH0);
-    edma_ops.wait_transfer(EDMA2_BASE_ADDR, EDMA_CH0);
+    Wait_Edma_Transfer_Channel(EDMA2_BASE_ADDR, EDMA_CH0);
 }
 
 void Edma_Copy_Data(uint32_t src_addr, uint32_t src_tbytes,
@@ -248,7 +262,7 @@ void Edma_Copy_Data(uint32_t src_addr, uint32_t src_tbytes,
     }
     edma_ops.start_transfer(EDMA2_BASE_ADDR, EDMA_CH0);
     edma_ops.check_edma(EDMA2_BASE_ADDR, EDMA_CH0);
-    edma_ops.wait_transfer(EDMA2_BASE_ADDR, EDMA_CH0);
+    Wait_Edma_Transfer_Channel(EDMA2_BASE_ADDR, EDMA_CH0);
 }
 
 extern char __RetentionStart[], __RetentionEnd[];

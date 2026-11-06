@@ -235,22 +235,21 @@ static int check_dma(uint32_t dma_base_addr, uint8_t ch)
 {
 	DMA_Type *DMA = (DMA_Type *)(dma_base_addr);
 
-	return (DMA->TCD[ch].CH_ES & DMA_CH_ES_ERR_MASK) != 0U? -1: 0;
+	return ((DMA->TCD[ch].CH_ES & DMA_CH_ES_ERR_MASK) != 0U ? -1 : 0);
 }
 
 /**
- * Wait until major loop is completed on requested channel
- * and check its status
+ * Check if major loop is completed on requested channel
  *
  * @dma_base_addr: edma address
  * @ch: edma channel
+ * @return: true if transer is complete
  */
-static void wait_major_loop(uint32_t dma_base_addr, uint8_t ch)
+static bool check_major_loop(uint32_t dma_base_addr, uint8_t ch)
 {
 	DMA_Type *DMA = (DMA_Type *)(dma_base_addr);
 
-	while ((DMA->TCD[ch].CH_CSR & DMA_CH_CSR_DONE_MASK) == 0U) {
-	}
+	return ((DMA->TCD[ch].CH_CSR & DMA_CH_CSR_DONE_MASK) == DMA_CH_CSR_DONE_MASK);
 }
 
 /**
@@ -264,7 +263,7 @@ struct edma_driver edma_ops = {
 	.configure = set_dma,
 	.start_transfer = start_dma,
 	.check_edma = check_dma,
-	.wait_transfer = wait_major_loop,
+	.check_transfer = check_major_loop,
 	.clr_tcd = clr_dma,
 	.write_only = dma_write_only,
 };

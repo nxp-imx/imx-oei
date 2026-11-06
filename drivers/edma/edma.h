@@ -6,6 +6,7 @@
 #ifndef __EDMA_H
 #define __EDMA_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #if !defined(BIT)
@@ -70,7 +71,7 @@
  * @configure: configure the edma channel
  * @start_transfer: Starts the transfer after configuring and checking the edma channel
  * @check_edma: checks for errors after starting the transfer
- * @wait_transfer: Waits until the the major loop is finished - DONE bit set to 1 from CSR
+ * @check_transfer: check if the major loop is finished - DONE bit set to 1 from CSR
  * @clr_tcd: clear the edma channel configuration
  * @write_only: Set the EDMA TMC to write-only, for which the source address is
  *              read once and all subsequent writes to the destination use that data.
@@ -81,11 +82,11 @@ struct edma_driver
     void (*deinit)(void);
     void (*en_master_rep)(uint32_t dma_base_addr, uint8_t ch);
     void (*set_tbytes)(uint32_t dma_base_addr, uint8_t ch, uint32_t src_size, uint32_t dst_size);
-    int (*configure)(uint32_t dma_base_addr, uint8_t ch, uint32_t src_addr, uint32_t src_width,
+    int  (*configure)(uint32_t dma_base_addr, uint8_t ch, uint32_t src_addr, uint32_t src_width,
             uint32_t dst_addr, uint32_t dst_width, uint32_t size, uint32_t mloop);
     void (*start_transfer)(uint32_t dma_base_addr, uint8_t ch);
-    int (*check_edma)(uint32_t dma_base_addr, uint8_t ch);
-    void (*wait_transfer)(uint32_t dma_base_addr, uint8_t ch);
+    int  (*check_edma)(uint32_t dma_base_addr, uint8_t ch);
+    bool (*check_transfer)(uint32_t dma_base_addr, uint8_t ch);
     void (*clr_tcd)(uint32_t dma_base_addr, uint8_t ch);
     void (*write_only) (uint32_t dma_base_addr, uint8_t ch);
 };
