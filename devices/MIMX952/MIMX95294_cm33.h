@@ -63,5 +63,6 @@
 #include "PERI_SRC_MEM.h"
 #include "PERI_SRC_XSPR.h"
 #include "PERI_SYS_CTR_CONTROL.h"
+#include "PERI_WDOG.h"
 
 #endif  /* #if !defined(MIMX95294_cm33_H_) */

@@ -56,5 +56,6 @@
 #include "MIMX94_SYS_CTR_COMPARE.h"
 #include "MIMX94_SYS_CTR_CONTROL.h"
 #include "MIMX94_SYS_CTR_READ.h"
+#include "MIMX94_WDOG.h"
 
 #endif  /* #if !defined(MIMX94_H_) */
