@@ -2,39 +2,44 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2026-08-25T03:36:21Z",
+    "created": "2026-11-16T02:41:02Z",
     "creators": [
       "Organization: NXP"
     ],
     "licenseListVersion": "3.28"
   },
-  "name": "imx-oei-lf-6.18.37-2.1.0",
+  "name": "imx-oei-lf-6.18.54-2.2.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/506e0d0b-2dfe-422a-b08f-8ec10fb653ca",
+  "documentNamespace": "https://nxp.com/spdx/40e49e5f-7c7e-418b-9672-3325aded435c",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca",
+      "SPDXID": "SPDXRef-package-40e49e5f-7c7e-418b-9672-3325aded435c",
       "name": "imx-oei",
-      "versionInfo": "lf-6.18.37-2.1.0",
+      "versionInfo": "lf-6.18.54-2.2.0",
       "licenseConcluded": "BSD-3-Clause",
       "licenseDeclared": "BSD-3-Clause",
-      "downloadLocation": "https://github.com/nxp-imx/imx-oei -b lf-6.18.37-2.1.0",
+      "downloadLocation": "https://github.com/nxp-imx/imx-oei -b lf-6.18.54-2.2.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca---814fd893-9f29-4f2d-8b8f-21179b70f8eb",
+      "SPDXID": "SPDXRef-package-814fd893-9f29-4f2d-8b8f-21179b70f8eb",
       "name": "arm-trusted-firmware",
       "versionInfo": "v2.12",
       "licenseConcluded": "BSD-3-Clause",
       "licenseDeclared": "BSD-3-Clause",
       "homepage": "https://github.com/ARM-software/arm-trusted-firmware",
       "downloadLocation": "NOASSERTION",
-      "originator": "Organization: arm-trusted-firmware",
+      "originator": "Organization: arm-software",
       "supplier": "NOASSERTION",
       "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "3fd1016f-16e7-47c2-bc68-49ea9569a5be",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
         {
           "referenceCategory": "SECURITY",
           "referenceLocator": "cpe:2.3:a:arm:arm_trusted_firmware:2.12:*:*:*:*:*:*:*",
@@ -59,21 +64,37 @@
           "referenceCategory": "SECURITY",
           "referenceLocator": "cpe:2.3:o:arm:trusted_firmware-a:2.12:*:*:*:*:*:*:*",
           "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/arm-software/arm-trusted-firmware@v2.12",
+          "referenceType": "purl"
         }
       ],
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca---925e6340-449b-4c57-9ebd-558e6429b7db",
+      "SPDXID": "SPDXRef-package-925e6340-449b-4c57-9ebd-558e6429b7db",
       "name": "CMSIS_5",
       "versionInfo": "5.4.0",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
       "homepage": "https://github.com/ARM-software/CMSIS_5",
       "downloadLocation": "NOASSERTION",
-      "originator": "Organization: CMSIS_5",
+      "originator": "Organization: arm-software",
       "supplier": "NOASSERTION",
-      "externalRefs": [],
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "7b449f59-3e0b-4113-9c7d-4984f1687ce0",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/arm-software/cmsis_5@5.4.0",
+          "referenceType": "purl"
+        }
+      ],
       "filesAnalyzed": false
     }
   ],
@@ -81,17 +102,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca"
+      "relatedSpdxElement": "SPDXRef-package-40e49e5f-7c7e-418b-9672-3325aded435c"
     },
     {
-      "spdxElementId": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca",
+      "spdxElementId": "SPDXRef-package-40e49e5f-7c7e-418b-9672-3325aded435c",
       "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca---814fd893-9f29-4f2d-8b8f-21179b70f8eb"
+      "relatedSpdxElement": "SPDXRef-package-814fd893-9f29-4f2d-8b8f-21179b70f8eb"
     },
     {
-      "spdxElementId": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca",
+      "spdxElementId": "SPDXRef-package-40e49e5f-7c7e-418b-9672-3325aded435c",
       "relationshipType": "DYNAMIC_LINK",
-      "relatedSpdxElement": "SPDXRef-package-506e0d0b-2dfe-422a-b08f-8ec10fb653ca---925e6340-449b-4c57-9ebd-558e6429b7db"
+      "relatedSpdxElement": "SPDXRef-package-925e6340-449b-4c57-9ebd-558e6429b7db"
     }
   ]
 }
